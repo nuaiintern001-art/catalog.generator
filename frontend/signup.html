@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Catalog Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 110px 35px 35px;
+            font-family: Arial, sans-serif;
+            color: #572634;
+            background:
+                radial-gradient(ellipse at 12% 15%, #e8d2ae 0%, transparent 35%),
+                radial-gradient(ellipse at 90% 85%, #e7cfc4 0%, transparent 38%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(160,126,78,0.045) 0px,
+                    rgba(160,126,78,0.045) 1px,
+                    transparent 1px,
+                    transparent 9px
+                ),
+                #f8efe2;
+        }
+
+        .studio {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 610px;
+            display: grid;
+            grid-template-columns: 1fr 0.9fr;
+            overflow: hidden;
+            border: 1px solid #c9ad7b;
+            border-radius: 24px;
+            background: #fffaf2;
+            box-shadow: 0 30px 80px rgba(75,35,42,0.18);
+        }
+
+        .intro {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 65px;
+            overflow: hidden;
+            color: #fff8ed;
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(255,255,255,0.035) 0px,
+                    rgba(255,255,255,0.035) 1px,
+                    transparent 1px,
+                    transparent 12px
+                ),
+                linear-gradient(145deg,#48202d,#713747 65%,#8b5360);
+        }
+
+        .intro::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border: 1px solid rgba(220,190,130,0.35);
+            border-radius: 50%;
+            right: -145px;
+            top: -100px;
+            box-shadow:
+                0 0 0 25px rgba(220,190,130,0.045),
+                0 0 0 55px rgba(220,190,130,0.035);
+        }
+
+        .intro::after {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(220,190,130,0.3);
+            transform: rotate(35deg);
+            bottom: -145px;
+            left: -90px;
+        }
+
+        .eyebrow {
+            color: #d8bb80;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+
+        .intro h1 {
+            position: relative;
+            z-index: 1;
+            font-family: Georgia,serif;
+            font-size: clamp(42px,5vw,65px);
+            line-height: 1.08;
+            font-weight: normal;
+            letter-spacing: -2px;
+        }
+
+        .intro h1 span {
+            display: block;
+            color: #dfc38e;
+            font-style: italic;
+        }
+
+        .intro-line {
+            width: 75px;
+            height: 3px;
+            margin: 30px 0;
+            background: #c8a76a;
+        }
+
+        .intro-description {
+            position: relative;
+            z-index: 1;
+            max-width: 350px;
+            color: #eadbd0;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .intro-bottom {
+            position: relative;
+            z-index: 1;
+            margin-top: 75px;
+            color: #d8bb80;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .form-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 65px 55px;
+            background:
+                radial-gradient(circle at top right,rgba(198,169,112,0.12),transparent 38%),
+                #fffaf2;
+        }
+
+        .form-label {
+            color: #a78a54;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .form-panel h2 {
+            font-family: Georgia,serif;
+            font-size: 35px;
+            font-weight: normal;
+            color: #572634;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #8d8176;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        input {
+            width: 100%;
+            padding: 17px 18px;
+            margin-bottom: 17px;
+            border: 1px solid #dfd1bb;
+            border-radius: 9px;
+            background: #fffefa;
+            font-size: 15px;
+            color: #572634;
+            transition: 0.25s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #b99a5b;
+            box-shadow: 0 0 0 4px rgba(185,154,91,0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 9px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(110deg,#572634,#803e50);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(87,38,52,0.18);
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(87,38,52,0.25);
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            color: #887b70;
+            font-size: 14px;
+        }
+
+        a {
+            color: #946d36;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        #message {
+            min-height: 20px;
+            margin-top: 12px;
+            color: #b33b3b;
+            font-size: 13px;
+        }
+
+        @media (max-width:750px) {
+            body {
+    padding: 80px 18px 18px;
+}
+
+            .studio { grid-template-columns: 1fr; }
+
+            .intro {
+                min-height: 300px;
+                padding: 40px;
+            }
+
+            .intro h1 { font-size: 45px; }
+
+            .intro-bottom { margin-top: 35px; }
+
+            .form-panel { padding: 45px 30px; }
+        }
+
+/* PREMIUM LOGIN & SIGNUP NAVIGATION */
+
+.auth-nav {
+    position: fixed;
+    top: 22px;
+    right: 35px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 100;
+}
+
+.auth-nav a {
+    min-width: 125px;
+    padding: 13px 25px;
+    text-align: center;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #572634;
+    background: #fffaf2;
+    border: 2px solid #c5a66b;
+    border-radius: 30px;
+    box-shadow: 0 5px 14px rgba(75,35,42,0.12);
+    transition: all 0.3s ease;
+}
+
+.auth-nav a.active {
+    background: linear-gradient(120deg, #572634, #793d50);
+    color: #fffaf2;
+    border-color: #c5a66b;
+    box-shadow: 0 6px 16px rgba(87,38,52,0.22);
+}
+
+.auth-nav a:hover {
+    transform: translateY(-3px);
+    background: #b58a4e;
+    color: white;
+    border-color: #8f6838;
+    box-shadow: 0 8px 20px rgba(75,35,42,0.2);
+    text-decoration: none;
+}
+
+.auth-nav a:focus-visible {
+    outline: 3px solid #b58a4e;
+    outline-offset: 4px;
+}
+
+@media (max-width: 750px) {
+    .auth-nav {
+        top: 15px;
+        right: 18px;
+        gap: 10px;
+    }
+
+    .auth-nav a {
+        min-width: 100px;
+        padding: 11px 17px;
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+   
+<nav class="auth-nav">
+    <a href="/login">Login</a>
+    <a href="/signup" class="active">Sign Up</a>
+</nav>
+
+
+<div class="studio">
+
+    <section class="intro">
+        <div class="eyebrow">THE ART OF TEXTILE DESIGN</div>
+
+        <h1>
+            Catalog
+            <span>Generator.</span>
+        </h1>
+
+        <div class="intro-line"></div>
+
+        <p class="intro-description">
+            Every beautiful design begins with an idea.
+            Create your account and bring your textile
+            and fashion visions to life.
+        </p>
+
+        <div class="intro-bottom">
+            IMAGINE · DESIGN · CREATE
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="form-label">YOUR CREATIVE STUDIO</div>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join the studio and start creating beautiful catalogues.
+        </p>
+
+        <form id="signupForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Create a password (minimum 8 characters)"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Create My Account ✦</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="footer">
+            Already have an account?
+            <a href="/login">Login</a>
+        </p>
+
+    </section>
+
+</div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            message.style.color = "green";
+            message.textContent = "Account created successfully! Redirecting...";
+            setTimeout(() => {
+                window.location.href = "/login";
+            }, 1200);
+        } else {
+            message.textContent = result.error;
+        }
+
+    } catch (error) {
+        message.textContent = "Could not connect to the server.";
+    }
+});
+</script>
+
+</body>
+</html>

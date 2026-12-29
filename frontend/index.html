@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATALOG GENERATOR | AI Fashion Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-container">
+
+    <header class="topbar">
+        <a href="/" class="brand">
+            <div class="brand-symbol">✦</div>
+            <div class="brand-details">
+                <h2>CATALOG GENERATOR</h2>
+                <span>AI-POWERED TEXTILE &amp; FASHION STUDIO</span>
+            </div>
+        </a>
+
+        <nav class="main-nav">
+    <a href="#home" class="active">Home</a>
+    <a href="#studio">AI Studio</a>
+    <a href="#categories">Categories</a>
+    <a href="#gallery">Gallery</a>
+
+</nav>
+
+        <div class="top-actions">
+    <a href="upload.html" class="upload-nav-btn">↥ Upload &amp; Transform</a>
+    <button type="button" id="newChatBtn" class="new-chat-btn">+ New Creation</button>
+    <button type="button" id="themeToggle" class="theme-btn">☾</button>
+    <button type="button" id="logoutBtn" class="logout-btn">
+    Logout <span>↗</span>
+</button>
+</div>
+    </header>
+
+    <main class="chat-container">
+
+        <section class="welcome-section" id="welcomeSection">
+
+            <section class="hero-section" id="home">
+                <span class="hero-label">✦ THE FUTURE OF FASHION CATALOGUES ✦</span>
+
+                <h1>Imagine It.<br><em>Create It.</em></h1>
+
+                <p class="hero-description">
+                    Transform your creative vision into stunning fashion and
+                    textile catalogues with AI-powered image generation.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#studio" class="primary-btn">Start Creating ↗</a>
+                    <a href="upload.html" class="secondary-btn">Upload Your Design ↑</a>
+                </div>
+            </section>
+
+            <section class="chat-input-wrapper" id="studio">
+                <div class="input-heading">
+                    <span>✦</span> AI TEXT-TO-IMAGE STUDIO
+                </div>
+                <div class="product-form">
+
+    <input
+        type="text"
+        id="productName"
+        placeholder="Product name (e.g. Cotton Kurti)"
+    >
+
+    <input
+        type="text"
+        id="productCategory"
+        placeholder="Category (e.g. Women's Fashion)"
+    >
+
+    <input
+        type="text"
+        id="productColor"
+        placeholder="Product colour"
+    >
+
+    <input
+        type="text"
+        id="productMaterial"
+        placeholder="Material (e.g. Cotton, Silk)"
+    >
+
+    <textarea
+        id="productDescription"
+        placeholder="Describe the product, design, patterns, sleeves, fit, etc."
+        rows="3"
+    ></textarea>
+
+    <input
+        type="text"
+        id="targetAudience"
+        placeholder="Target audience (optional)"
+    >
+
+    <input
+        type="text"
+        id="stylePreference"
+        placeholder="Photography style (e.g. Premium studio, Lifestyle)"
+    >
+
+    <button type="button" id="generatePromptBtn">
+        ✦ Generate Prompt
+    </button>
+
+</div>
+
+<div id="generatedPromptSection" hidden>
+
+    <h3>Your AI-generated prompt</h3>
+
+    <textarea
+        id="generatedPrompt"
+        rows="6"
+        placeholder="Your generated prompt will appear here..."
+    ></textarea>
+
+    <button type="button" id="sendBtn">
+        ➤ Generate Image
+    </button>
+    <div id="chatMessages" class="chat-messages"></div>
+
+</div>
+                
+
+                <div class="input-footer">
+                    <span>✧ Your imagination, beautifully created.</span>
+                    <span>Enter to generate · Shift + Enter for a new line</span>
+                </div>
+            </section>
+
+            <section class="quick-suggestions">
+                <span class="suggestion-heading">NEED SOME INSPIRATION?</span>
+                <div class="suggestions">
+                    <button class="suggestion-btn">Create a luxurious silk saree catalogue</button>
+                    <button class="suggestion-btn">Design contemporary streetwear fashion</button>
+                    <button class="suggestion-btn">Create elegant floral fabric patterns</button>
+                </div>
+            </section>
+
+            <section class="category-section" id="categories">
+                <div class="section-heading">
+                    <div>
+                        <span class="small-label">EXPLORE YOUR CREATIVITY</span>
+                        <h2>Explore the possibilities.</h2>
+                    </div>
+                    <a href="upload.html" class="view-all">Explore Upload Studio ↗</a>
+                </div>
+
+                <div class="category-options">
+
+                    <button class="category-btn" data-category="Fabric">
+                        <div class="category-image fabric-image">
+                            <span class="image-overlay"></span>
+                            <div class="category-caption">
+                                <span>01 / MATERIALS</span>
+                                <h3>Fabric</h3>
+                                <p>Textures, colours &amp; weaves</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="Saree">
+                        <div class="category-image saree-image">
+                            <span class="image-overlay"></span>
+                            <div class="category-caption">
+                                <span>02 / TRADITION</span>
+                                <h3>Sarees</h3>
+                                <p>Timeless textile elegance</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="Garments">
+                        <div class="category-image garment-image">
+                            <span class="image-overlay"></span>
+                            <div class="category-caption">
+                                <span>03 / FASHION</span>
+                                <h3>Fashion</h3>
+                                <p>Discover new collections</p>
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="category-btn" data-category="Textile Patterns">
+                        <div class="category-image pattern-image">
+                            <span class="image-overlay"></span>
+                            <div class="category-caption">
+                                <span>04 / ARTISTRY</span>
+                                <h3>Patterns</h3>
+                                <p>Prints, motifs &amp; artistry</p>
+                            </div>
+                        </div>
+                    </button>
+
+                </div>
+            </section>
+
+            <section class="upload-promo">
+                <div>
+                    <span class="small-label">HAVE A DESIGN IN MIND?</span>
+                    <h2>Bring your own fabric or outfit.</h2>
+                    <p>Upload a reference photo and explore new fashion possibilities.</p>
+                </div>
+                <a href="upload.html" class="primary-btn">Upload &amp; Transform ↗</a>
+            </section>
+
+            <section class="gallery-section" id="gallery">
+                <span class="small-label">YOUR CREATIVE SPACE</span>
+                <h2>Generated creations</h2>
+                <p>Your generated catalogue images will appear in the conversation below.</p>
+            </section>
+
+        </section>
+        
+        <footer class="footer-note">
+            ✦ &nbsp; CATALOG GENERATOR &nbsp; · &nbsp;
+            AI-POWERED TEXTILE &amp; FASHION STUDIO &nbsp; ✦
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

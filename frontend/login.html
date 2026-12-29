@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Catalog Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(ellipse at top left, #f1dfc5, transparent 50%),
+                radial-gradient(ellipse at bottom right, #ead8c8, transparent 50%),
+                #f8f0e3;
+            padding: 80px 25px 35px;
+        }
+
+        
+/* PREMIUM LOGIN & SIGNUP NAVIGATION */
+
+.auth-nav {
+    position: fixed;
+    top: 22px;
+    right: 35px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 100;
+
+}
+
+.auth-nav a {
+    min-width: 125px;
+    padding: 13px 25px;
+    text-align: center;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #572634;
+    background: #fffaf2;
+    border: 2px solid #c5a66b;
+    border-radius: 30px;
+    box-shadow: 0 5px 14px rgba(75,35,42,0.12);
+    transition: all 0.3s ease;
+}
+
+/* Active page button */
+
+.auth-nav a.active {
+    background: linear-gradient(120deg, #572634, #793d50);
+    color: #fffaf2;
+    border-color: #c5a66b;
+    box-shadow: 0 6px 16px rgba(87,38,52,0.22);
+}
+
+/* Hover effect */
+
+.auth-nav a:hover {
+    transform: translateY(-3px);
+    background: #b58a4e;
+    color: white;
+    border-color: #8f6838;
+    box-shadow: 0 8px 20px rgba(75,35,42,0.2);
+}
+
+/* Keyboard accessibility */
+
+.auth-nav a:focus-visible {
+    outline: 3px solid #b58a4e;
+    outline-offset: 4px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 750px) {
+    .auth-nav {
+        top: 15px;
+        right: 18px;
+        gap: 10px;
+    }
+
+    .auth-nav a {
+        min-width: 100px;
+        padding: 11px 17px;
+        font-size: 14px;
+    }
+}
+
+
+        .auth-container {
+    width: 100%;
+    max-width: 1050px;
+    height: 610px;
+    min-height: 610px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fffaf2;
+            border: 1px solid #c5a66b;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 25px 65px rgba(75,35,42,.16);
+        }
+
+        .brand-panel {
+            background: linear-gradient(145deg, #572634, #793d50);
+            color: #fffaf2;
+            padding: 75px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(231,199,137,.25);
+            border-radius: 50%;
+            top: -120px;
+            right: -180px;
+        }
+
+        .brand-label {
+            color: #e7c789;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        .brand-panel h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(45px, 5vw, 68px);
+            line-height: 1.15;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .brand-panel h1 span {
+            color: #e7c789;
+            font-style: italic;
+        }
+
+        .gold-line {
+            width: 85px;
+            height: 4px;
+            background: #d5b36d;
+            margin: 35px 0;
+        }
+
+        .brand-description {
+            font-size: 16px;
+            line-height: 2;
+            max-width: 390px;
+            color: #f3e5dc;
+        }
+
+        .brand-footer {
+            color: #e7c789;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-top: 65px;
+        }
+
+        .form-panel {
+            padding: 65px 9%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-label {
+            color: #9a814c;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .form-panel h2 {
+            font-family: Georgia, serif;
+            color: #572634;
+            font-size: 36px;
+            font-weight: normal;
+            margin: 20px 0 12px;
+        }
+
+        .subtitle {
+            color: #887b70;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #d8c8af;
+            border-radius: 10px;
+            background: #fffefa;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #b99a5b;
+            box-shadow: 0 0 0 3px rgba(185,154,91,.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, #572634, #793d50);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: .92;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #887b70;
+        }
+
+        .footer a {
+            color: #946d36;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #message {
+            color: #b33b3b;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        @media(max-width: 750px) {
+            .auth-container {
+    height: auto;
+}
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                padding: 55px 35px;
+            }
+
+            .brand-panel h1 {
+                font-size: 45px;
+            }
+
+            .form-panel {
+                padding: 55px 30px;
+            }
+
+            .auth-nav {
+                right: 20px;
+                top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="auth-nav">
+    <a href="/login" class="active">Login</a>
+    <a href="/signup">Sign Up</a>
+</nav>
+
+<div class="auth-container">
+
+    <section class="brand-panel">
+        <div class="brand-label">THE ART OF TEXTILE DESIGN</div>
+
+        <h1>Catalog<br><span>Generator.</span></h1>
+
+        <div class="gold-line"></div>
+
+        <p class="brand-description">
+            Every beautiful design begins with an idea.
+            Sign in and bring your textile and fashion
+            visions to life.
+        </p>
+
+        <div class="brand-footer">
+            IMAGINE · DESIGN · CREATE
+        </div>
+    </section>
+
+    <section class="form-panel">
+
+        <div class="form-label">YOUR CREATIVE STUDIO</div>
+
+        <h2>Welcome to Your Studio</h2>
+
+        <p class="subtitle">
+            Sign in to continue creating beautiful catalogues.
+        </p>
+
+        <form id="loginForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Enter Studio ✦</button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="footer">
+            Don't have an account?
+            <a href="/signup">Create Account</a>
+        </p>
+
+    </section>
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    try {
+        const response = await fetch("/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            window.location.href = "/";
+        } else {
+            message.textContent = result.error;
+        }
+
+    } catch (error) {
+        message.textContent = "Could not connect to the server.";
+    }
+});
+</script>
+
+</body>
+</html>
