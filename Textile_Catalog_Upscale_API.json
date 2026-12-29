@@ -1,0 +1,152 @@
+{
+  "72": {
+    "inputs": {
+      "ckpt_name": "sd15-complete.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Load Checkpoint"
+    }
+  },
+  
+
+  "73": {
+    "inputs": {
+      "text": "worst quality, low quality, low resolution, blurry, pixelated, noisy image, distorted details, poor lighting, unrealistic shadows, plastic skin, wax figure, cartoon, anime, painting, illustration, CGI, 3D render.\n\nMultiple people, duplicate person, extra limbs, missing limbs, malformed body, distorted anatomy, unnatural body proportions, deformed face, distorted eyes, bad hands, extra fingers, missing fingers, fused fingers.\n\nUnintended cropped head, cropped garment, incomplete outfit, out of frame, distorted clothing, incorrect garment structure, tangled fabric, floating fabric, duplicated fabric, unrealistic texture.\n\nUnwanted text, watermark, signature, logo, cluttered background, collage, split screen.",
+      "clip": [
+        "81",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "negative prompt"
+    }
+  }
+,
+
+  "74": {
+    "inputs": {
+      "text": "MASTERPIECE, photorealistic luxury Indian ethnic fashion campaign, professional high-end textile catalogue photography.\n\nSUBJECT:\nOne single beautiful adult Indian woman, approximately 25 years old, standing gracefully and confidently, facing the camera. Natural Indian facial features, symmetrical face, realistic skin texture, expressive dark brown eyes, naturally shaped eyebrows, elegant black hair neatly styled in a traditional low bun. Subtle traditional makeup, natural lips and a gentle confident expression.\n\nSAREE DESIGN:\nShe is wearing an exquisite traditional royal blue Kanchipuram silk saree. The saree must be predominantly deep royal blue throughout, with approximately 90 percent of the visible fabric being royal blue. Rich, saturated sapphire-blue silk, consistent blue colour across the entire saree.\n\nThe saree features a delicate, narrow antique-gold zari border, approximately 2 inches wide. Intricate traditional gold thread weaving with small symmetrical floral and paisley motifs. The gold decoration must remain subtle and elegant, never overpowering the blue silk.\n\nThe pallu is royal blue with delicate gold woven motifs and a narrow gold border. It falls naturally over her left shoulder and is clearly visible. The lower portion features beautifully arranged traditional saree pleats, with realistic folds and natural fabric movement.\n\nBLOUSE:\nA perfectly fitted royal blue silk blouse with short sleeves, a modest traditional neckline and subtle gold detailing along the sleeve edges. The blouse matches the saree colour.\n\nJEWELLERY:\nElegant traditional Indian gold jewellery, including small gold earrings, a delicate necklace, subtle bangles and a small traditional bindi. Jewellery should complement the saree without covering its design.\n\nPOSE AND COMPOSITION:\nFull-length, head-to-toe fashion photograph. Entire head, face, shoulders, torso, both arms, both hands, complete saree, both legs and both feet visible inside the frame. No cropped body parts.\n\nShe stands naturally with a relaxed posture. One hand gently holds the pallu, while the other rests naturally beside the saree. Anatomically correct hands, five natural fingers on each hand, realistic proportions and natural body structure.\n\nThe complete saree must be visible, including the shoulder drape, pallu, waist and lower pleats. The saree should look like real woven silk fabric, not a painted or digitally illustrated costume.\n\nBACKGROUND:\nMinimal elegant warm ivory and beige photography studio. Subtle traditional Indian interior styling, uncluttered background, understated decorative elements. The background must not distract from the saree.\n\nPHOTOGRAPHY:\nProfessional luxury Indian textile catalogue photography, full-length portrait composition, camera positioned at a suitable distance, eye-level perspective, natural proportions, soft diffused studio lighting, realistic shadows, balanced exposure, accurate colour reproduction, crisp fabric details, realistic silk reflections, sharp focus on the model and saree.\n\nFINAL IMAGE:\nPremium commercial fashion photography, highly realistic human appearance, authentic Kanchipuram silk texture, elegant traditional Indian styling, royal blue as the dominant colour, refined gold detailing, professionally presented textile product, vertical 2:3 portrait composition.",
+      "clip": [
+        "81",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "positive prompt"
+    }
+  },
+  "75": {
+    "inputs": {
+      "seed": 751614019524685,
+      "steps": 6,
+      "cfg": 1.5,
+      "sampler_name": "lcm",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+        "81",
+        0
+      ],
+      "positive": [
+        "74",
+        0
+      ],
+      "negative": [
+        "73",
+        0
+      ],
+      "latent_image": [
+        "76",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "76": {
+    "inputs": {
+      "width": 512,
+      "height": 768,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image"
+    }
+  },
+  "77": {
+    "inputs": {
+      "samples": [
+        "75",
+        0
+      ],
+      "vae": [
+        "72",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "78": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+    "80",
+    0
+]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "79": {
+    "inputs": {
+      "model_name": "RealESRGAN_x2.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Load Upscale Model"
+    }
+  },
+  "80": {
+    "inputs": {
+      "upscale_model": [
+        "79",
+        0
+      ],
+      "image": [
+        "77",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Upscale Image (using Model)"
+    }
+  },
+  "81": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "72",
+        0
+      ],
+      "clip": [
+        "72",
+        1
+      ],
+      "lora_name": "pytorch_lora_weights.safetensors",
+      "strength_model": 1.0,
+      "strength_clip": 1.0
+    }
+  }
+}
